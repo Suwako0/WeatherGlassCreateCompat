@@ -1,0 +1,13 @@
+{
+  "required": false,
+  "minVersion": "0.8.5",
+  "compatibilityLevel": "JAVA_21",
+  "package": "com.suwako.weatherglasscreatecompat.mixin",
+  "client": [
+    "GlassBlocksMixin",
+    "NeoGlassModelMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 0
+  }
+}

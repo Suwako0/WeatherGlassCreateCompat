@@ -1,0 +1,86 @@
+// Weather Glass - Create Glass Compat
+// 独立附属：只修 Weather Glass 0.6.2 对 Create 玻璃（cutout / cutoutMipped）不生成雨膜的问题。
+// NeoForge 21.1.x + Minecraft 1.21.1 + Java 21。
+plugins {
+    id 'java-library'
+    id 'net.neoforged.moddev' version '2.0.144'
+}
+
+version = mod_version
+group = mod_group_id
+
+base {
+    archivesName = mod_id
+}
+
+java {
+    toolchain.languageVersion = JavaLanguageVersion.of(21)
+}
+
+neoForge {
+    version = project.neo_version
+    mods {
+        "${mod_id}" {
+            sourceSet sourceSets.main
+        }
+    }
+}
+
+repositories {
+    mavenCentral()
+}
+
+// libs/weatherglass-0.6.2+1.21.1-neoforge.jar 只上编译/开发运行 classpath，
+// 不进发布 jar；玩家侧依赖由 neoforge.mods.toml 的 optional 条目声明。
+def linkJars = fileTree('libs') { include '*.jar' }
+if (!linkJars.isEmpty()) {
+    dependencies {
+        compileOnly linkJars
+        runtimeOnly linkJars
+    }
+}
+logger.lifecycle("${mod_id}: link jars on classpath = ${linkJars.files.size()}")
+
+if (System.getProperty('os.name', '').toLowerCase(Locale.ROOT).contains('windows')) {
+    configurations.configureEach {
+        exclude group: 'io.netty', module: 'netty-transport-native-epoll'
+    }
+}
+
+tasks.named('processResources') {
+    var expandProps = [
+            mod_id               : mod_id,
+            mod_name             : mod_name,
+            mod_version          : mod_version,
+            mod_authors          : mod_authors,
+            mod_license          : mod_license,
+            mod_description      : mod_description,
+            minecraft_version    : minecraft_version,
+            minecraft_version_range: minecraft_version_range,
+            neo_version_range    : neo_version_range
+    ]
+    inputs.properties(expandProps)
+    filesMatching('META-INF/neoforge.mods.toml') {
+        expand(expandProps)
+    }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    options.release = 21
+}
+
+jar {
+    manifest {
+        attributes([
+                'Specification-Title'    : mod_id,
+                'Specification-Vendor'   : mod_authors,
+                'Specification-Version'  : '1',
+                'Implementation-Title'   : project.name,
+                'Implementation-Version' : project.jar.archiveVersion,
+                'Implementation-Vendor'  : mod_authors,
+                'Implementation-Timestamp': new Date().format("yyyy-MM-dd'T'HH:mm:ssZ"),
+                'MixinConfigs'           : 'weatherglass_create_compat.mixins.json'
+        ])
+    }
+}
