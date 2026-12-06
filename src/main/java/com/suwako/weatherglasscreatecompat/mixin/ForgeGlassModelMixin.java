@@ -1,7 +1,7 @@
 package com.suwako.weatherglasscreatecompat.mixin;
 
 import com.duffopuffo.weatherglass.client.FilmClip;
-import com.duffopuffo.weatherglass.neoforge.NeoGlassModel;
+import com.duffopuffo.weatherglass.forge.ForgeGlassModel;
 import com.suwako.weatherglasscreatecompat.compat.CreateGlassCompat;
 import java.util.ArrayList;
 import java.util.List;
@@ -11,8 +11,8 @@ import net.minecraft.client.resources.model.BakedModel;
 import net.minecraft.core.Direction;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.block.state.BlockState;
-import net.neoforged.neoforge.client.ChunkRenderTypeSet;
-import net.neoforged.neoforge.client.model.data.ModelData;
+import net.minecraftforge.client.ChunkRenderTypeSet;
+import net.minecraftforge.client.model.data.ModelData;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
@@ -26,8 +26,8 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
  * We reuse Weather Glass's own public {@link FilmClip#note} API and include
  * translucent, cutout and cutoutMipped quads for Create glass only.</p>
  */
-@Mixin(value = NeoGlassModel.class, remap = false)
-public class NeoGlassModelMixin {
+@Mixin(value = ForgeGlassModel.class, remap = false)
+public class ForgeGlassModelMixin {
 
     private static final RenderType[] PASSES = {
             RenderType.translucent(),

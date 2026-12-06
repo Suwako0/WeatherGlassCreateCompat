@@ -1,0 +1,45 @@
+# Weather Glass - Create Glass Compat —— Minecraft 1.20.1 / Forge 47.x 模组元数据。
+# 花括号占位符由 build.gradle 的 processResources 展开（值来自 gradle.properties）。
+modLoader="javafml"
+loaderVersion="[47,)"
+license="${mod_license}"
+
+[[mods]]
+modId="${mod_id}"
+version="${mod_version}"
+displayName="${mod_name}"
+authors="${mod_authors}"
+description='''${mod_description}'''
+
+# 纯客户端附属：服务器不需要装，装了的客户端也能进没装的服务器。
+displayTest="IGNORE_ALL_VERSION"
+
+[[dependencies.${mod_id}]]
+modId="forge"
+mandatory=true
+versionRange="${forge_version_range}"
+ordering="NONE"
+side="CLIENT"
+
+[[dependencies.${mod_id}]]
+modId="minecraft"
+mandatory=true
+versionRange="${minecraft_version_range}"
+ordering="NONE"
+side="CLIENT"
+
+# 缺少 Weather Glass 时本附属静默失效（Mixin 配置 required=false）。
+[[dependencies.${mod_id}]]
+modId="weatherglass"
+mandatory=false
+versionRange="[0.6.2,)"
+ordering="AFTER"
+side="CLIENT"
+
+# 只按方块注册名识别 Create 玻璃，不 import 任何 Create 类。
+[[dependencies.${mod_id}]]
+modId="create"
+mandatory=false
+versionRange="[0,)"
+ordering="AFTER"
+side="BOTH"

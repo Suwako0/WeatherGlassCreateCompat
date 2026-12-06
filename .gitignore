@@ -19,6 +19,9 @@ replay_pid*
 .gradle/
 build/
 
+# ForgeGradle 开发运行目录（含 run/mods 里的第三方 mod）
+run/
+
 # Local configuration file (sdk path, etc)
 local.properties
 

@@ -1,12 +1,9 @@
 pluginManagement {
     repositories {
         gradlePluginPortal()
-        maven { url = 'https://maven.neoforged.net/releases' }
+        maven { name = 'MinecraftForge'; url = 'https://maven.minecraftforge.net/' }
     }
 }
 
-plugins {
-    id 'org.gradle.toolchains.foojay-resolver-convention' version '1.0.0'
-}
-
+// 不再引 foojay：ForgeGradle 6 绑 Gradle 8.1.1，本地 JDK 17 可直接满足 toolchain。
 rootProject.name = "weatherglass-create-compat"
