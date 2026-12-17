@@ -1,7 +1,8 @@
 package com.suwako.weatherglasscreatecompat.mixin;
 
 import com.duffopuffo.weatherglass.client.FilmClip;
-import com.duffopuffo.weatherglass.neoforge.NeoGlassModel;
+import org.spongepowered.asm.mixin.Pseudo;
+import org.spongepowered.asm.mixin.Unique;
 import com.suwako.weatherglasscreatecompat.compat.CreateGlassCompat;
 import java.util.ArrayList;
 import java.util.List;
@@ -26,9 +27,11 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
  * We reuse Weather Glass's own public {@link FilmClip#note} API and include
  * translucent, cutout and cutoutMipped quads for Create glass only.</p>
  */
-@Mixin(value = NeoGlassModel.class, remap = false)
+@Pseudo
+@Mixin(targets = "com.duffopuffo.weatherglass.neoforge.NeoGlassModel", remap = false)
 public class NeoGlassModelMixin {
 
+    @Unique
     private static final RenderType[] PASSES = {
             RenderType.translucent(),
             RenderType.cutout(),
@@ -51,7 +54,8 @@ public class NeoGlassModelMixin {
             return;
         }
 
-        ChunkRenderTypeSet types = model.getRenderTypes(state, RandomSource.create(42L), data);
+        RandomSource random = RandomSource.create(42L);
+        ChunkRenderTypeSet types = model.getRenderTypes(state, random, data);
         List<FilmClip.Rect> rects = new ArrayList<>();
 
         for (int i = 0; i <= 6; i++) {
@@ -60,7 +64,7 @@ public class NeoGlassModelMixin {
                 if (!types.contains(pass)) {
                     continue;
                 }
-                RandomSource random = RandomSource.create(42L);
+                random.setSeed(42L);
                 for (BakedQuad quad : model.getQuads(state, side, random, data, pass)) {
                     int[] vertices = quad.getVertices();
                     int stride = vertices.length / 4;

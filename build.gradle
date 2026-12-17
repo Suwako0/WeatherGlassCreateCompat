@@ -30,16 +30,20 @@ repositories {
     mavenCentral()
 }
 
-// libs/weatherglass-0.6.2+1.21.1-neoforge.jar 只上编译/开发运行 classpath，
-// 不进发布 jar；玩家侧依赖由 neoforge.mods.toml 的 optional 条目声明。
-def linkJars = fileTree('libs') { include '*.jar' }
-if (!linkJars.isEmpty()) {
-    dependencies {
-        compileOnly linkJars
-        runtimeOnly linkJars
+def weatherGlass = file(providers.gradleProperty('weatherGlassJar')
+        .getOrElse('libs/weatherglass-0.6.2-1.21.1-neoforge.jar'))
+dependencies {
+    compileOnly files(weatherGlass)
+    runtimeOnly files(weatherGlass)
+}
+
+tasks.named('compileJava') {
+    doFirst {
+        if (!weatherGlass.isFile()) {
+            throw new GradleException("Missing Weather Glass 0.6.2 for NeoForge 1.21.1. Place it at ${weatherGlass} or set -PweatherGlassJar=<path>.")
+        }
     }
 }
-logger.lifecycle("${mod_id}: link jars on classpath = ${linkJars.files.size()}")
 
 if (System.getProperty('os.name', '').toLowerCase(Locale.ROOT).contains('windows')) {
     configurations.configureEach {
