@@ -14,6 +14,7 @@ import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModList;
 import net.neoforged.fml.common.Mod;
+import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 import net.neoforged.neoforge.client.event.ModelEvent.ModifyBakingResult;
 
 /**
@@ -32,6 +33,8 @@ public final class WeatherglassCreateCompat {
 
     public WeatherglassCreateCompat(IEventBus modBus) {
         if (ModList.get().isLoaded("weatherglass") && ModList.get().isLoaded("create")) {
+            modBus.addListener((FMLClientSetupEvent event) ->
+                    event.enqueueWork(CreateGlassDefaults::apply));
             // Our mod loads AFTER Create, so this listener runs after Create's
             // model replacement and after Weather Glass's original wrapping.
             modBus.addListener(WeatherglassCreateCompat::rewrapCreateGlass);
