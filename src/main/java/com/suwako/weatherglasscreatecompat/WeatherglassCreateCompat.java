@@ -48,6 +48,7 @@ public final class WeatherglassCreateCompat {
     }
 
     private static void clientSetup(FMLClientSetupEvent event) {
+        event.enqueueWork(CreateGlassDefaults::apply);
         event.enqueueWork(WeatherglassCreateCompat::useTranslucentRenderLayer);
     }
 
